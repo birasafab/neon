@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: fct_country_economy
+    description: "Rwanda population and GDP by year, with GDP per person"
+    columns:
+      - name: year
+        data_tests:
+          - not_null
+          - unique
+      - name: gdp_per_capita_usd
+        data_tests:
+          - not_null
