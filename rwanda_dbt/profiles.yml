@@ -1,0 +1,13 @@
+rwanda_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('PERSONAL_NEON_HOST') }}"
+      user: "{{ env_var('PERSONAL_NEON_USER') }}"
+      password: "{{ env_var('PERSONAL_NEON_PASSWORD') }}"
+      port: 5432
+      dbname: "{{ env_var('PERSONAL_NEON_DB') }}"
+      schema: staging
+      sslmode: require
+      threads: 4

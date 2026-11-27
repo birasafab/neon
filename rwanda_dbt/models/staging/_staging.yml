@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: stg_population
+    description: "Rwanda population by year, cleaned from the World Bank raw table"
+    columns:
+      - name: year
+        data_tests:
+          - not_null
+          - unique
+      - name: population
+        data_tests:
+          - not_null
