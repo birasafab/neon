@@ -5,3 +5,4 @@ sources:
     schema: raw
     tables:
       - name: wb_population
+      - name: wb_gdp

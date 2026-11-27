@@ -11,3 +11,14 @@ models:
       - name: population
         data_tests:
           - not_null
+
+  - name: stg_gdp
+    description: "Rwanda GDP by year, cleaned from the World Bank raw table"
+    columns:
+      - name: year
+        data_tests:
+          - not_null
+          - unique
+      - name: gdp_usd
+        data_tests:
+          - not_null
