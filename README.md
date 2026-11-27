@@ -30,6 +30,7 @@ flowchart LR
 .
 ├── ingest.py             # loads population into raw.wb_population
 ├── ingest_gdp.py         # loads GDP into raw.wb_gdp
+├── flow.py               # Prefect flow: ingest population, ingest GDP, dbt build
 ├── test_connection.py    # checks the database connection
 ├── .env.example          # names of the required environment variables
 └── rwanda_dbt/           # dbt project
@@ -74,10 +75,16 @@ flowchart LR
    }
    dbt build --profiles-dir .
    ```
+5. Or run the whole pipeline with one command (from the repo root, venv active):
+   ```powershell
+   pip install prefect
+   python flow.py
+   ```
 
 ## Roadmap
 
 - [ ] Add a second domain of data (for example health or supply deliveries)
 - [ ] Dashboard in Metabase
-- [ ] Orchestration with Prefect (scheduled ingestion and `dbt build`)
+- [x] Orchestration with Prefect (ingestion then `dbt build`, with retries)
+- [ ] Schedule the flow to run automatically
 - [ ] CI with GitHub Actions
